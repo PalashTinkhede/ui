@@ -1,0 +1,77 @@
+#*
+ * Project Wok
+ *
+ * Copyright IBM Corp, 2014-2017
+ *
+ * Code derived from Project Kimchi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *#
+#unicode UTF-8
+#import gettext
+#from wok.cachebust import href
+#silent t = gettext.translation($lang.domain, $lang.localedir, languages=$lang.lang, fallback=True)
+#silent _ = t.gettext
+#silent _t = t.gettext
+{
+    "Wok": "$_("Wok")",
+    "Settings": "$_("Settings")",
+
+    "WOKAPI6005E": "$_("No such data available.")",
+    "WOKAPI6007E": "$_("Can not contact the host system. Verify the host system is up and that you have network connectivity to it. HTTP request response %1. ")",
+    "WOKAPI6003M": "$_("Cancel")",
+    "WOKAPI6004M": "$_("Confirm")",
+    "WOKAPI6005M": "$_("Action Confirmation")",
+
+    "WOKGRD6001M": "$_("Loading...")",
+    "WOKGRD6002M": "$_("An error occurred while retrieving system information.")",
+    "WOKGRD6003M": "$_("Retry")",
+    "WOKGRD6004M": "$_("Detailed message:")",
+
+    "WOKHOST6001M": "$_("Max:")",
+
+    "WOKAUT0001E": "$_("Session timeout, please re-login.")",
+    "WOKAUT0002E": "$_("Server unreachable")",
+
+    "WOKSETT0001M": "$_("Application")",
+    "WOKSETT0002M": "$_("User")",
+    "WOKSETT0003M": "$_("Request")",
+    "WOKSETT0004M": "$_("Date")",
+    "WOKSETT0005M": "$_("Time")",
+    "WOKSETT0006M": "$_("Message")",
+    "WOKSETT0007M": "$_("Please wait...")",
+    "WOKSETT0008M": "$_("Filter")",
+    "WOKSETT0009M": "$_("Showing {{ctx.start}} to {{ctx.end}} of {{ctx.total}} entries")",
+    "WOKSETT0010M": "$_("No results found!")",
+    "WOKSETT0011M": "$_("Loading...")",
+    "WOKSETT0012M": "$_("Actions")",
+    "WOKSETT0013M": "$_("Zone")",
+    "WOKSETT0014M": "$_("IP Address")",
+    "WOKSETT0015M": "$_("Status")",
+
+    "WOKPL0001M": "$_("Plugin %1 depends on %2 which will be automatically enabled on this confirmation.")",
+    "WOKPL0002M": "$_("Plugin %1 is dependency of %2 which will be automatically disabled on this confirmation.")",
+
+    "WOKSESS0001M": "$_("Your session will be expired on: %1 s. Do you want to renew it?")",
+
+    "WOKFMT2001M": "$_("Ki")",
+    "WOKFMT2002M": "$_("Mi")",
+    "WOKFMT2003M": "$_("Gi")",
+    "WOKFMT2004M": "$_("Ti")",
+    "WOKFMT2005M": "$_("Pi")",
+    "WOKFMT2006M": "$_("k")",
+    "WOKFMT2007M": "$_("M")",
+    "WOKFMT2008M": "$_("G")",
+    "WOKFMT2009M": "$_("T")",
+    "WOKFMT2010M": "$_("P")"
+}

@@ -1,0 +1,266 @@
+#*
+ * Project Wok
+ *
+ * Copyright IBM Corp, 2015-2017
+ *
+ * Code derived from Project Kimchi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *#
+#unicode UTF-8
+#import gettext
+#from wok.cachebust import href
+#silent t = gettext.translation($lang.domain, $lang.localedir, languages=$lang.lang, fallback=True)
+#silent _ = t.gettext
+#silent _t = t.gettext
+#from wok.config import get_version
+<!DOCTYPE html>
+<html lang="$lang.lang[0]">
+<head>
+    <meta charset="UTF-8">
+    <title>Wok</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+
+    <!-- ORIGINAL CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/themes/base/jquery-ui.min.css">
+    <link rel="stylesheet" href="$href('css/bootstrap.custom.css')">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.4/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-bootgrid/1.3.1/jquery.bootgrid.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-switch/3.3.4/css/bootstrap3/bootstrap-switch.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.12/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.12/css/dataTables.bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="$href('css/bootstrap-select.custom.css')">
+    <link rel="stylesheet" href="$href('css/wok.css')">
+
+    <!-- SIDEBAR CSS (NON-INTRUSIVE) -->
+    <style>
+        .zeus-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 256px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+    color: #e5e7eb;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    z-index: 1000;
+}
+/* LOGO */
+.zeus-logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+/* NAV */
+.zeus-nav {
+    padding-top: 24px;
+    padding-left:32px;
+}
+/* ITEM */
+.zeus-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    color: #cbd5f5;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.main-content {
+    margin-left: 230px;
+    min-height: 100vh;
+}
+/* ICON */
+.zeus-nav-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+/* HOVER */
+.zeus-nav-item:hover {
+    background: rgba(255,255,255,0.06);
+    color: #ffffff;
+}
+/* ACTIVE */
+.zeus-nav-item.active {
+    background: rgb(255,255,255,0.08);
+    color: #ffffff;
+}
+    .zeus-nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: rgb(59, 130, 246);
+    border-radius: 0 4px 4px 0;
+}
+
+
+
+    </style>
+
+
+
+    <!-- ORIGINAL JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="$href('libs/jquery-containsNC/jquery.containsNC.js')"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/i18n/jquery-ui-i18n.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/list.js/1.5.0/list.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.12.4/js/bootstrap-select.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-bootgrid/1.3.1/jquery.bootgrid.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-switch/3.3.4/js/bootstrap-switch.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typeahead.js/0.11.1/typeahead.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/plug-ins/1.10.12/sorting/ip-address.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Base64/1.0.1/base64.min.js"></script>
+    <script src="$href('js/wok.min.js')"></script>
+</head>
+<body onload="wok.main()">
+<div>
+ <aside class="zeus-sidebar">
+    <div class="zeus-logo">ZEUS</div>
+
+    <nav class="zeus-nav">
+        <a href="http://10.51.241.195:3001/" class="zeus-nav-item ">
+            <i style="font-size:24px" class="fa fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="https://10.51.241.195:2224/ui" class="zeus-nav-item">
+            <i class="fa fa-desktop"></i>
+            <span>Clusters</span>
+        </a>
+
+      
+        <a href="http://10.51.241.195:3001/nodes" class="zeus-nav-item">
+            <i class="fa fa-sitemap"></i>
+            <span>Nodes</span>
+        </a>
+
+        <a href="http://10.51.241.195:3001/monitor" class="zeus-nav-item">
+            <i class="fa fa-line-chart"></i>
+            <span>Monitoring</span>
+        </a>
+
+        <a href="http://10.51.241.195:3001/vm_pages" class="zeus-nav-item active">
+            <i class="fa fa-server"></i>
+            <span>VMs</span>
+        </a>
+    </nav>
+</aside>
+
+    </div>
+    <div class="main-content">
+    <div class="topbar">
+     
+      <nav class="navbar navbar-default">
+        <div class="container" id="navigation-bar">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#nav-menu" aria-expanded="false">
+                    <span class="sr-only">$_("Toggle navigation")</span>
+                    <span class="icon-bar"><!-- Hamburguer button here --></span>
+                </button>
+            </div>
+            <div id="functionalTabPanel" class="collapse navbar-collapse">
+              
+            </div>
+            <div id="tabPanel" class="collapse navbar-collapse">
+               <ul class="nav navbar-nav">
+               </ul>
+            </div>
+        </div>
+        
+      </nav>
+      <nav class="navbar navbar-default toolbar">
+        <div class="container">
+          <div id="toolbar">
+            <ul class="nav navbar-nav navbar-right tools"></ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="content">
+        <div id="alert-container"></div>
+        <div id="main">
+        </div>
+    </div>
+    </div>
+
+    
+
+
+    <div class="fade in session-expiring" id="session-expiring-alert" hidden>
+      <button type="button" class="close">&times;</button>
+      <div class="well">
+        <p>$_("Your session will expire on: 30s. Do you want to renew it?")</p>
+        <div class="form-group">
+          <button class="btn btn-primary btn-xs" id="renew-session-button" onclick="wok.session.renewSession();">$_("Renew")</button>
+          <button class="btn btn-primary btn-xs" id="dismiss-session-button" onclick="wok.session.hideExpiringAlert();">$_("Dismiss")</button>
+        </div>
+      </div>
+    </div>
+
+
+    <script id="about-tmpl" type="wok/template">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" >
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">$_("About")</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="content">
+                        <div class="col-md-10">
+                                <ul id="wok-about" class="list-inline">
+                                    <li>
+                                        <img src="$href('images/wok.svg')" alt="Wok $get_version()" title="Wok">
+                                        <span class="plugin-title">Wok</span>
+                                        <span class="plugin-version">$get_version()</span>
+                                    </li>
+                                </ul>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+         </div>
+    </script>
+    <footer class="footer">
+        <div class="container">
+            <p class="text-muted powered hidden">$_("Powered by"):</p>
+            <ul id="plugins">
+            </ul>
+            <span class="wok-version">$_("Wok Version"): $get_version()</span>
+        </div>
+    </footer>
+    </div>
+</body>
+</html>
